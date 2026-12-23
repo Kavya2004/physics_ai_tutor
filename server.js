@@ -293,6 +293,9 @@ wss.on('connection', (ws, req) => {
 
 // Serve the main page
 app.get('/', (req, res) => {
+    if (process.env.TUTOR_ENABLED === 'false') {
+        return res.sendFile(path.join(__dirname, 'closed.html'));
+    }
     res.sendFile(path.join(__dirname, 'tutor.html'));
 });
 
